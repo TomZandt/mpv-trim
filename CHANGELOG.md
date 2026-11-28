@@ -9,6 +9,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - Buy Me a Coffee link in the README and a GitHub Sponsor button (`.github/FUNDING.yml`).
 
+### Fixed
+- Hide uosc's own volume slider, which appeared when the pointer neared the right edge. Volume is on `Up` / `Down` and the scroll wheel.
+
+### Changed
+- README screenshots are now real captures instead of a test pattern.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added
