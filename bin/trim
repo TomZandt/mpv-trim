@@ -1,0 +1,22 @@
+#!/bin/sh
+# Launch the trimmer. Colours and font come from the current Omarchy theme when
+# present, with a neutral dark palette otherwise.
+D=$(dirname "$(readlink -f "$0")")
+T="${TRIM_THEME_FILE:-$HOME/.local/state/omarchy/current/theme/colors.toml}"
+c() { sed -n "s/^$1 *= *\"#\{0,1\}\([0-9a-fA-F]\{6\}\)\".*/\1/p" "$T" 2>/dev/null | head -1; }
+FONT=$(omarchy-font-current 2>/dev/null); FONT=${FONT:-JetBrainsMono Nerd Font}
+BG=$(c background); FG=$(c foreground); AC=$(c accent); RD=$(c red); DB=$(c darker_background)
+cat > "$D/mpv/script-opts/uosc.conf" <<CONF
+color=foreground=${AC:-e68e0d},foreground_text=${DB:-090909},background=${BG:-121212},background_text=${FG:-bebebe},curtain=${DB:-090909},success=${AC:-e68e0d},error=${RD:-d35f5f}
+timeline_style=bar
+timeline_size=32
+autohide=no
+progress=never
+controls=
+top_bar=never
+font=$FONT
+chapter_ranges=openings:${AC:-e68e0d}55
+chapter_range_patterns=openings:^in\$
+CONF
+exec mpv --config-dir="$D/mpv" --script="$D/trim.lua" \
+    --script-opts=trim-accent=${AC:-e68e0d},trim-font="$FONT",trim-theme="$T" "$@"

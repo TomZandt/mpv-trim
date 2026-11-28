@@ -1,0 +1,105 @@
+--- a/elements/Timeline.lua	2026-11-28 00:44:37.861603369 +0000
++++ b/elements/Timeline.lua	2026-11-28 00:44:37.862831471 +0000
+@@ -134,10 +134,31 @@
+ 	end
+ end
+ 
++-- TRIM PATCH: find an In/Out marker (chapters titled "In"/"Out") under the cursor
++function Timeline:marker_at_cursor()
++	if not (state.duration and state.chapters) then return nil end
++	local time_width = self.width - 1
++	local best, best_dist = nil, 12 * state.scale
++	for _, ch in ipairs(state.chapters) do
++		local t = ch.title and ch.title:lower()
++		if t == 'in' or t == 'out' then
++			local x = self.ax + 0.5 + time_width * ch.time / state.duration
++			local d = math.abs(cursor.x - x)
++			if d <= best_dist then best, best_dist = ch.title, d end
++		end
++	end
++	return best
++end
++
+ function Timeline:handle_cursor_down()
+ 	self.pressed = {pause = state.pause, distance = 0, last = {x = cursor.x, y = cursor.y}}
+ 	mp.set_property_native('pause', true)
+-	self:set_from_cursor()
++	self.pressed.marker = self:marker_at_cursor()
++	if self.pressed.marker then
++		mp.commandv('script-message-to', 'trim', 'trim-drag', self.pressed.marker, tostring(self:get_time_at_x(cursor.x)))
++	else
++		self:set_from_cursor()
++	end
+ end
+ function Timeline:on_prop_duration() self:decide_enabled() end
+ function Timeline:on_prop_time() self:decide_enabled() end
+@@ -166,7 +187,9 @@
+ 	if self.pressed then
+ 		self.pressed.distance = self.pressed.distance + get_point_to_point_proximity(self.pressed.last, cursor)
+ 		self.pressed.last.x, self.pressed.last.y = cursor.x, cursor.y
+-		if state.is_video and math.abs(cursor:get_velocity().x) / self.width * state.duration > 30 then
++		if self.pressed.marker then
++			mp.commandv('script-message-to', 'trim', 'trim-drag', self.pressed.marker, tostring(self:get_time_at_x(cursor.x)))
++		elseif state.is_video and math.abs(cursor:get_velocity().x) / self.width * state.duration > 30 then
+ 			self:set_from_cursor(true)
+ 		else
+ 			self:set_from_cursor()
+@@ -367,12 +390,27 @@
+ 					end
+ 				end
+ 
++				-- TRIM PATCH: In/Out get a full-height white line so they stay visible over the filled bar
++				for _, chapter in ipairs(state.chapters) do
++					local ct = chapter.title and chapter.title:lower()
++					if ct == 'in' or ct == 'out' then
++						local lx = round(t2x(chapter.time))
++						ass:rect(lx - 1, fay - 1, lx + 1, fby, {color = 'FFFFFF', opacity = 1})
++					end
++				end
++
+ 				for i, chapter in ipairs(state.chapters) do
+ 					if chapter ~= hovered_chapter then draw_chapter(chapter.time, diamond_radius) end
+ 					local circle = {point = {x = t2x(chapter.time), y = fay - 1}, r = diamond_radius_hovered}
+ 					if visibility > 0 and chapter == hovered_chapter then
+ 						cursor:zone('primary_down', circle, function()
+-							mp.commandv('seek', chapter.time, 'absolute+exact')
++							local ct = chapter.title and chapter.title:lower()
++							if ct == 'in' or ct == 'out' then -- TRIM PATCH: drag instead of seek
++								self:handle_cursor_down()
++								cursor:once('primary_up', function() self:handle_cursor_up() end)
++							else
++								mp.commandv('seek', chapter.time, 'absolute+exact')
++							end
+ 						end)
+ 					end
+ 				end
+@@ -445,12 +483,12 @@
+ 		end
+ 
+ 		-- Elapsed time
+-		if state.time_human then
++		if false and state.time_human then
+ 			draw_timeline_timestamp(bax + spacing, fcy, 4, state.time_human, time_opts)
+ 		end
+ 
+ 		-- End time
+-		if state.destination_time_human then
++		if false and state.destination_time_human then
+ 			draw_timeline_timestamp(bbx - spacing, fcy, 6, state.destination_time_human, time_opts)
+ 		end
+ 	end
+@@ -472,7 +510,13 @@
+ 		local opts = {
+ 			size = self.font_size, offset = timestamp_gap, margin = tooltip_gap, timestamp = options.time_precision > 0,
+ 		}
+-		local hovered_time_human = format_time(hovered_seconds, state.duration)
++		local hovered_time_human = (function() -- TRIM PATCH: hh:mm:ss:ff
++			local fps = mp.get_property_number('container-fps') or mp.get_property_number('estimated-vf-fps') or 60
++			local nominal = math.floor(fps + 0.5)
++			local total = math.floor(hovered_seconds * fps + 0.5)
++			local secs = math.floor(total / nominal)
++			return string.format('%02d:%02d:%02d:%02d', math.floor(secs / 3600), math.floor(secs / 60) % 60, secs % 60, total % nominal)
++		end)()
+ 		opts.width_overwrite = timestamp_width(hovered_time_human, opts)
+ 		tooltip_anchor = ass:tooltip(tooltip_anchor, hovered_time_human, opts)
+ 
