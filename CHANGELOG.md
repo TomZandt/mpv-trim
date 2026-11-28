@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Buy Me a Coffee link in the README and a GitHub Sponsor button (`.github/FUNDING.yml`).
+
 ## [1.0.0] - 2026-11-28
 
 ### Added
@@ -20,4 +25,5 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - One-line installer with pinned, checksum-verified downloads of uosc and thumbfast, an optional
   `--default` and `--hyprland-rule`, and an uninstaller.
 
+[Unreleased]: https://github.com/TomZandt/mpv-trim/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/TomZandt/mpv-trim/releases/tag/v1.0.0

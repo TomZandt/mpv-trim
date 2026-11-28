@@ -10,6 +10,10 @@ A small, keyboard-driven **lossless video trimmer** for Linux, built on mpv and 
 Open a clip, mark an in point and an out point, press `E`. The cut is a stream copy, so a
 multi-minute clip is saved in about a second with no quality loss.
 
+Trim is free to use, and it is built and maintained by one person. If it saves you time on a trim, or you would like to see it keep improving, a small donation genuinely helps me keep working on it. Never expected, always appreciated.
+
+<a href="https://www.buymeacoffee.com/tomzandtvalentine"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=tomzandtvalentine&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48"></a>
+
 ![Trim showing the timeline with in and out markers](docs/screenshot-timeline.png)
 
 ## Install
@@ -127,3 +131,5 @@ Releases follow [Semantic Versioning](https://semver.org) and commits follow
 
 BSD 3-Clause for the code in this repository (see `LICENSE`). uosc and thumbfast are separate
 projects under their own licences and are downloaded, not redistributed, by the installer.
+
+If Trim earns its place in your workflow, please consider [supporting its development on Buy Me a Coffee](https://www.buymeacoffee.com/tomzandtvalentine): it is what lets one person keep building it.
