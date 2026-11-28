@@ -1,43 +1,79 @@
 # Trim (mpv-trim)
 
+<img src="assets/mpv-trim.svg" alt="Trim icon" width="96" align="right">
+
+![License: BSD-3-Clause](https://img.shields.io/badge/license-BSD--3--Clause-blue)
+![Release](https://img.shields.io/github/v/release/TomZandt/mpv-trim)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-informational)
+
 A small, keyboard-driven **lossless video trimmer** for Linux, built on mpv and made to fit Omarchy.
 Open a clip, mark an in point and an out point, press `E`. The cut is a stream copy, so a
 multi-minute clip is saved in about a second with no quality loss.
 
-It is mpv + [uosc](https://github.com/tomasklaen/uosc) + [thumbfast](https://github.com/po5/thumbfast)
-with a small Lua script on top. Nothing from those projects is stored in this repo: the installer
-downloads pinned versions and checks their SHA-256 before use.
+![Trim showing the timeline with in and out markers](docs/screenshot-timeline.png)
+
+## Install
+
+Paste this into a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TomZandt/mpv-trim/main/install.sh | sh
+```
+
+That's all. Now right-click any video, choose **Open with**, then **Trim**.
+
+**If it says something is missing**, install the tools it names and run the line again:
+
+| System | Command |
+|---|---|
+| Omarchy / Arch | `sudo pacman -S --needed mpv ffmpeg curl unzip patch` |
+| Debian / Ubuntu | `sudo apt install mpv ffmpeg curl unzip patch` |
+| Fedora | `sudo dnf install mpv ffmpeg curl unzip patch` |
+
+**Extras** (both optional). Add them to the end of the command:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TomZandt/mpv-trim/main/install.sh | sh -s -- --default --hyprland-rule
+```
+
+| Option | What it does |
+|---|---|
+| `--default` | Opens mp4, mkv, webm and mov files in Trim when you double-click them. |
+| `--hyprland-rule` | Omarchy / Hyprland only. Opens Trim as a large centred floating window (your config is backed up first). |
+
+**Update:** run the install line again.
+
+**Uninstall:**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/TomZandt/mpv-trim/main/uninstall.sh | sh
+```
+
+**Want to read the script first?** Clone the repo and run it yourself:
+
+```sh
+git clone https://github.com/TomZandt/mpv-trim.git && cd mpv-trim && ./install.sh
+```
+
+Trim installs into `~/.local/share/mpv-trim` and doesn't need root. The installer downloads pinned
+versions of [uosc](https://github.com/tomasklaen/uosc) and
+[thumbfast](https://github.com/po5/thumbfast) and checks their SHA-256 before using them.
 
 ## Why
 
 Re-encoding trimmers take minutes on a long recording. Cutting without re-encoding is near-instant,
 but most lossless cutters are full editors with a wall of settings. This one has no settings.
 
-## Install
-
-```sh
-git clone https://github.com/TomZandt/mpv-trim.git
-cd mpv-trim
-./install.sh                    # add --default and/or --hyprland-rule if you want them
-```
-
-Needs `mpv`, `ffmpeg`, `curl`, `unzip`, `patch` and `sha256sum`. On Arch/Omarchy:
-`sudo pacman -S mpv ffmpeg curl unzip patch`.
-
-It installs to `~/.local/share/mpv-trim` and adds a **Trim** entry to "Open with".
-
-| Option | Effect |
-|---|---|
-| `--default` | Make Trim the default app for mp4, mkv, webm and mov. |
-| `--hyprland-rule` | Omarchy only. Adds a rule so Trim opens as a large centred floating window (a backup of your config is made). |
-
-Remove it with `./uninstall.sh`.
-
 ## Using it
 
-Open a video with **Open with > Trim** (or `~/.local/share/mpv-trim/trim <file>`).
+1. Open a video with **Open with > Trim** (or run `~/.local/share/mpv-trim/trim <file>`).
+2. Press `I` at the start of the part you want and `O` at the end. Scrub with the timeline or the keys below.
+3. Press `E`.
+
 The saved file appears beside the original as `<name> - trimmed.<ext>`. The original is never touched.
-Press `Tab` in the app for this list at any time.
+Press `Tab` in the app to see this list at any time.
+
+![The key list](docs/screenshot-keys.png)
 
 | Key | Action |
 |---|---|
@@ -80,6 +116,12 @@ Elsewhere it falls back to a dark palette with amber accents.
 directory, so your normal mpv setup is not affected. `src/trim.lua` adds the key bindings, the readout,
 the key list, the live theme watcher and the export, which runs
 `ffmpeg -ss <in> -to <out> -i <file> -c copy`.
+
+## Versioning and contributing
+
+Releases follow [Semantic Versioning](https://semver.org) and commits follow
+[Conventional Commits](https://www.conventionalcommits.org). See [CHANGELOG.md](CHANGELOG.md) and
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
