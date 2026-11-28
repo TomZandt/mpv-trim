@@ -14,7 +14,7 @@ Trim is free to use, and it is built and maintained by one person. If it saves y
 
 <a href="https://www.buymeacoffee.com/tomzandtvalentine"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=tomzandtvalentine&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48"></a>
 
-![Trim showing the timeline with in and out markers](docs/screenshot-timeline.png)
+![Trim with an in point, an out point and the kept section shaded on the timeline](docs/screenshot-timeline.png)
 
 ## Install
 
@@ -77,26 +77,43 @@ but most lossless cutters are full editors with a wall of settings. This one has
 The saved file appears beside the original as `<name> - trimmed.<ext>`. The original is never touched.
 Press `Tab` in the app to see this list at any time.
 
-![The key list](docs/screenshot-keys.png)
+![The key list, shown by pressing Tab](docs/screenshot-keys.png)
 
-| Key | Action |
+| Key | What it does |
 |---|---|
-| `I` / `O` | Mark in point / out point |
-| `[` / `]` | Jump to the in point / out point |
-| `E` | Export the trim (stream copy, no re-encode) |
+| `I` or `O` | Mark in point / out point |
+| `[` or `]` | Jump to in point / out point |
+| `E` | Export trim (no re-encode) |
 | `Space` or `K` | Play / pause |
-| `L` / `J` | Shuttle forward / reverse; tap again for 2x, 4x, 8x |
-| `K`, then `L` or `J` | Slow forward / reverse; tap again to halve (0.5x, 0.25x, 0.125x) |
-| `Shift`+`L` / `Shift`+`J` | Slow forward / reverse |
-| `Left` / `Right`, `,` / `.` | Step one frame back / forward |
-| `Shift` + any of those | Step 10 frames |
-| `Up` / `Down` or scroll | Volume |
-| `M` | Mute |
-| `Tab` | Show / hide the key list |
+| `L` or `J` | Shuttle forward / reverse (tap for faster) |
+| `K`, then `L` or `J` | Slow forward / reverse (tap again to halve) |
+| `Shift`+`L` or `Shift`+`J` | Slow forward / reverse |
+| `Left` or `Right` | Step one frame back / forward |
+| `Shift`+`Left` or `Right` | Step 10 frames |
+| comma or period (`,` `.`) | Step one frame back / forward |
+| `Shift`+comma or period (`<` `>`) | Step 10 frames |
+| Drag diamonds | Move in / out on the timeline |
+| `M` | Mute / unmute |
+| `Up` / `Down` or scroll | Volume up / down |
+| `Tab` | Show / hide this list |
 
-Mouse: hover the timeline for a thumbnail and timecode, click or drag to scrub, and **drag the In / Out
-diamonds** to move them. The interface hides itself 3 seconds after the last key press or mouse movement.
-Timecodes are `hh:mm:ss:ff` (the last field is the frame within the second).
+This table is the same list the app shows when you press `Tab`.
+
+**Shuttle speeds.** Tapping `L` (or `J`) steps through 1x, 2x, 4x and 8x. For slow motion, tap `K` and then
+`L` or `J` within a second: that gives 0.5x, and each further tap halves it down to 0.125x. `Shift`+`L` or
+`Shift`+`J` does the same in one key. `K` on its own stops the shuttle and pauses.
+
+## What's on screen
+
+- **A line along the bottom:** the current time and the clip length, then `IN`, `OUT` and `TRIM` (the length
+  you are keeping). Messages such as the shuttle speed (`>> 2x`), `MUTED`, `VOL 95%` and `SAVED` appear at
+  the right end of the same line, followed by a small `Tab keys` reminder.
+- **The timeline:** hover it for a thumbnail and timecode, click or drag to scrub, and drag the In and Out
+  diamonds to move them. Your In and Out points show as white lines, with the part you are keeping shaded.
+- **It gets out of the way.** Everything fades 3 seconds after the last key press or mouse movement, and
+  comes back as soon as you press a key or move the mouse. The key list stays up until you press `Tab` again.
+
+Timecodes are `hh:mm:ss:ff`, where the last field is the frame within the second.
 
 ## Theme
 

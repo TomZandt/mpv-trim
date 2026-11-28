@@ -6,6 +6,9 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- README controls table now matches the in-app key list, and a new "What's on screen" section explains the display.
+
 ## [1.0.1] - 2026-11-28
 
 ### Added
