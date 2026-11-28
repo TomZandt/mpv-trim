@@ -6,6 +6,9 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- Exporting never overwrites a file. A second trim of the same video is saved as `name - trimmed 2.ext`, then `3`, and so on (it used to replace the first). ffmpeg also runs with `-n` as a second safeguard.
+
 ### Changed
 - README controls table now matches the in-app key list, and a new "What's on screen" section explains the display.
 

@@ -74,7 +74,7 @@ but most lossless cutters are full editors with a wall of settings. This one has
 2. Press `I` at the start of the part you want and `O` at the end. Scrub with the timeline or the keys below.
 3. Press `E`.
 
-The saved file appears beside the original as `<name> - trimmed.<ext>`. The original is never touched.
+The saved file appears beside the original as `<name> - trimmed.<ext>`. The original is never touched, and nothing is ever overwritten: trimming the same video again saves `<name> - trimmed 2.<ext>`, then `3`, and so on.
 Press `Tab` in the app to see this list at any time.
 
 ![The key list, shown by pressing Tab](docs/screenshot-keys.png)

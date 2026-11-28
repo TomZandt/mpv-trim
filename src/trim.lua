@@ -76,14 +76,21 @@ local function save()
     local s = a or 0
     local e = b or mp.get_property_number("duration")
     if e <= s then flash("OUT MUST BE AFTER IN", 3) return end
+    -- Never overwrite: "name - trimmed.ext", then "name - trimmed 2.ext", "... 3.ext" and so on.
     local out = dir .. base .. " - trimmed." .. ext
+    local n = 2
+    while utils.file_info(out) do
+        out = string.format("%s%s - trimmed %d.%s", dir, base, n, ext)
+        n = n + 1
+    end
+    local _, out_name = utils.split_path(out)
     flash("SAVING...", 120)
     mp.command_native_async({name = "subprocess", playback_only = false, args = {
-        "ffmpeg", "-y", "-loglevel", "error", "-ss", tostring(s), "-to", tostring(e),
+        "ffmpeg", "-n", "-loglevel", "error", "-ss", tostring(s), "-to", tostring(e),
         "-i", path, "-c", "copy", "-avoid_negative_ts", "make_zero", out}},
         function(ok, res)
             if ok and res.status == 0 then
-                flash("SAVED  " .. base .. " - trimmed." .. ext, 6)
+                flash("SAVED  " .. out_name, 6)
             else
                 flash("SAVE FAILED", 6)
             end
