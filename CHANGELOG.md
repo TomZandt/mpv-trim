@@ -6,6 +6,8 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-11-28
+
 ### Fixed
 - Exporting never overwrites a file. A second trim of the same video is saved as `name - trimmed 2.ext`, then `3`, and so on (it used to replace the first). ffmpeg also runs with `-n` as a second safeguard.
 
@@ -39,6 +41,7 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - One-line installer with pinned, checksum-verified downloads of uosc and thumbfast, an optional
   `--default` and `--hyprland-rule`, and an uninstaller.
 
-[Unreleased]: https://github.com/TomZandt/mpv-trim/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/TomZandt/mpv-trim/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/TomZandt/mpv-trim/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/TomZandt/mpv-trim/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/TomZandt/mpv-trim/releases/tag/v1.0.0
