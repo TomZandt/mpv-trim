@@ -17,7 +17,7 @@ THUMBFAST_COMMIT=3b02f84d6f1fd2fd94110357e06b989883420a8c
 THUMBFAST_URL="https://raw.githubusercontent.com/po5/thumbfast/$THUMBFAST_COMMIT/thumbfast.lua"
 THUMBFAST_SHA256=6f695a6ca40e0e34be11f67d64f184be34aebd104747420b84bd6e0af7464212
 
-VERSION=1.0.0
+VERSION=1.0.1
 REPO=TomZandt/mpv-trim
 
 # Piped from curl (or run without the repo next to it): fetch this release and run its installer.
