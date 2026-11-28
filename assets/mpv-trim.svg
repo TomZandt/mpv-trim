@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Trim</title>
+  <!-- dark rounded tile -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#141414"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+  <!-- video frame with play triangle -->
+  <rect x="44" y="52" width="168" height="98" rx="14" fill="#1e1e1e" stroke="#bebebe" stroke-width="6"/>
+  <path d="M112 79 L112 123 L150 101 Z" fill="#e68e0d"/>
+  <!-- timeline track -->
+  <rect x="44" y="176" width="168" height="26" rx="8" fill="#2a2a2a"/>
+  <!-- kept section between in and out -->
+  <rect x="84" y="176" width="88" height="26" fill="#e68e0d"/>
+  <!-- in / out markers -->
+  <rect x="80" y="168" width="8" height="44" rx="3" fill="#ffffff"/>
+  <rect x="168" y="168" width="8" height="44" rx="3" fill="#ffffff"/>
+  <path d="M84 158 L93 168 L84 178 L75 168 Z" fill="#e68e0d" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M172 158 L181 168 L172 178 L163 168 Z" fill="#e68e0d" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+</svg>

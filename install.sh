@@ -1,9 +1,13 @@
 #!/bin/sh
 # mpv-trim installer.
+# One-line install (no clone needed):
+#   curl -fsSL https://raw.githubusercontent.com/TomZandt/mpv-trim/main/install.sh | sh
+#   (add options with: ... | sh -s -- --default --hyprland-rule)
+# From a clone:
 #   ./install.sh [--default] [--hyprland-rule]
 #     --default        make Trim the default app for mp4/mkv/webm/mov
 #     --hyprland-rule  add a floating-window rule for Trim to ~/.config/hypr/hyprland.lua (Omarchy)
-# Environment: TRIM_DEST (install dir), TRIM_APPS_DIR (where trim.desktop goes)
+# Environment: TRIM_DEST (install dir), TRIM_APPS_DIR (where trim.desktop goes), TRIM_ICON_DIR (icon dir)
 set -eu
 
 UOSC_VERSION=5.13.0
@@ -13,22 +17,55 @@ THUMBFAST_COMMIT=3b02f84d6f1fd2fd94110357e06b989883420a8c
 THUMBFAST_URL="https://raw.githubusercontent.com/po5/thumbfast/$THUMBFAST_COMMIT/thumbfast.lua"
 THUMBFAST_SHA256=6f695a6ca40e0e34be11f67d64f184be34aebd104747420b84bd6e0af7464212
 
-HERE=$(dirname "$(readlink -f "$0")")
+VERSION=1.0.0
+REPO=TomZandt/mpv-trim
+
+# Piped from curl (or run without the repo next to it): fetch this release and run its installer.
+HERE=$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")
+if [ ! -f "$HERE/src/trim.lua" ]; then
+    for cmd in curl tar; do
+        command -v "$cmd" >/dev/null 2>&1 || { echo "Missing dependency: $cmd" >&2; exit 1; }
+    done
+    SRC=$(mktemp -d)
+    echo "Downloading mpv-trim v$VERSION ..."
+    curl -fsSL "${TRIM_TARBALL_URL:-https://github.com/$REPO/archive/refs/tags/v$VERSION.tar.gz}" \
+        | tar -xz -C "$SRC" --strip-components=1
+    rc=0; sh "$SRC/install.sh" "$@" || rc=$?
+    rm -rf "$SRC"
+    exit $rc
+fi
 DEST=${TRIM_DEST:-$HOME/.local/share/mpv-trim}
 APPS=${TRIM_APPS_DIR:-$HOME/.local/share/applications}
+ICONS=${TRIM_ICON_DIR:-$HOME/.local/share/icons/hicolor/scalable/apps}
 SET_DEFAULT=0; HYPR_RULE=0
 for a in "$@"; do
     case "$a" in
         --default) SET_DEFAULT=1 ;;
         --hyprland-rule) HYPR_RULE=1 ;;
-        -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,12p' "$0" 2>/dev/null; exit 0 ;;
         *) echo "Unknown option: $a" >&2; exit 2 ;;
     esac
 done
 
+missing=""
 for cmd in mpv ffmpeg curl unzip patch sha256sum; do
-    command -v "$cmd" >/dev/null 2>&1 || { echo "Missing dependency: $cmd" >&2; exit 1; }
+    command -v "$cmd" >/dev/null 2>&1 || missing="$missing $cmd"
 done
+if [ -n "$missing" ]; then
+    echo "Missing:$missing" >&2
+    if command -v pacman >/dev/null 2>&1; then
+        echo "Install them with:  sudo pacman -S --needed mpv ffmpeg curl unzip patch coreutils" >&2
+    elif command -v apt >/dev/null 2>&1; then
+        echo "Install them with:  sudo apt install mpv ffmpeg curl unzip patch coreutils" >&2
+    elif command -v dnf >/dev/null 2>&1; then
+        echo "Install them with:  sudo dnf install mpv ffmpeg curl unzip patch coreutils" >&2
+    elif command -v zypper >/dev/null 2>&1; then
+        echo "Install them with:  sudo zypper install mpv ffmpeg curl unzip patch coreutils" >&2
+    else
+        echo "Install these with your package manager, then run this again." >&2
+    fi
+    exit 1
+fi
 
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
@@ -57,19 +94,21 @@ cp "$HERE/bin/trim" "$DEST/trim"; chmod +x "$DEST/trim"
 cp "$HERE/config/mpv.conf" "$DEST/mpv/mpv.conf"
 cp "$HERE/config/thumbfast.conf" "$DEST/mpv/script-opts/thumbfast.conf"
 
-mkdir -p "$APPS"
+mkdir -p "$APPS" "$ICONS"
+cp "$HERE/assets/mpv-trim.svg" "$ICONS/mpv-trim.svg"
 cat > "$APPS/trim.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Trim
 Comment=Lossless trim: I = in, O = out, E = export
 Exec=$DEST/trim %f
-Icon=video-x-generic
+Icon=mpv-trim
 Terminal=false
 Categories=AudioVideo;
 MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;
 DESKTOP
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APPS" 2>/dev/null || true
+command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
 
 if [ "$SET_DEFAULT" = 1 ]; then
     xdg-mime default trim.desktop video/mp4 video/x-matroska video/webm video/quicktime
